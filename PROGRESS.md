@@ -45,3 +45,8 @@ DocumentDB could not be created: the account's organization SCP explicitly denie
 
 ## Phase 4: write-up
 - [x] `docs/PORTFOLIO.md`, `README.md`
+
+## Disk cleanup (2026-12-12T21:25Z)
+- Removed: compose containers, volumes and network, 3 anonymous volumes from this run, the `rsi-gems` volume, every image the project built or pulled (app images, mongo, redis, Elasticsearch, Prometheus, Grafana, k6, Playwright, kindest/node, ruby, python, node) and their dangling layers, build cache, `.local/`, `.env`, `infra/.terraform`, tfstate, Playwright HTML reports. kind cluster deleted by `scripts/kind.sh`.
+- Docker back to baseline: images 3 (2.842 GB), containers 3, volumes 10, same networks, no kind clusters. npm cache 2.0 GB, pip cache 147 MB and the Terraform plugin cache unchanged.
+- Free space 26.02 GB vs baseline 41.45 GB: the gap is the Docker WSL disk (`docker_data.vhdx` 24.25 GB, 7.91 GB at baseline). Compaction pending the owner's approval.
