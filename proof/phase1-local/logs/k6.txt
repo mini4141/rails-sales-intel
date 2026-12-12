@@ -6,7 +6,7 @@
     ✓ 'rate>0.99' rate=100.00%
 
     http_req_duration
-    ✓ 'p(95)<800' p(95)=26.87ms
+    ✓ 'p(95)<800' p(95)=28.24ms
 
     http_req_failed
     ✓ 'rate<0.01' rate=0.00%
@@ -14,26 +14,26 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 602     20.061111/s
-    checks_succeeded...: 100.00% 602 out of 602
-    checks_failed......: 0.00%   0 out of 602
+    checks_total.......: 600     19.99896/s
+    checks_succeeded...: 100.00% 600 out of 600
+    checks_failed......: 0.00%   0 out of 600
 
     ✓ status 200
     ✓ has results
 
     CUSTOM
-    cache_hits.....................: 93.02% 280 out of 301
+    cache_hits.....................: 93.00% 279 out of 300
 
     HTTP
-    http_req_duration..............: avg=14.4ms min=5.62ms med=10.24ms max=65.56ms p(90)=24.52ms p(95)=26.87ms
-      { expected_response:true }...: avg=14.4ms min=5.62ms med=10.24ms max=65.56ms p(90)=24.52ms p(95)=26.87ms
-    http_req_failed................: 0.00%  0 out of 301
-    http_reqs......................: 301    10.030555/s
+    http_req_duration..............: avg=13.98ms min=5.21ms med=10.15ms max=44.9ms  p(90)=25.36ms p(95)=28.24ms
+      { expected_response:true }...: avg=13.98ms min=5.21ms med=10.15ms max=44.9ms  p(90)=25.36ms p(95)=28.24ms
+    http_req_failed................: 0.00%  0 out of 300
+    http_reqs......................: 300    9.99948/s
 
     EXECUTION
-    iteration_duration.............: avg=15.1ms min=5.86ms med=10.88ms max=75.64ms p(90)=25.83ms p(95)=28.24ms
-    iterations.....................: 301    10.030555/s
-    vus............................: 0      min=0          max=1 
+    iteration_duration.............: avg=14.63ms min=5.43ms med=10.93ms max=45.39ms p(90)=26.8ms  p(95)=29.59ms
+    iterations.....................: 300    9.99948/s
+    vus............................: 0      min=0          max=0 
     vus_max........................: 10     min=10         max=10
 
     NETWORK

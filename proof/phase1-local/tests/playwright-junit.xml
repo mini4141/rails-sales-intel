@@ -1,6 +1,6 @@
-<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="2.167368">
-<testsuite name="search.spec.ts" timestamp="2026-12-12T20:23:47.657Z" hostname="" tests="1" failures="0" skipped="0" time="0.815" errors="0">
-<testcase name="search page lists enriched contacts for a company query" classname="search.spec.ts" time="0.815">
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="2.002384">
+<testsuite name="search.spec.ts" timestamp="2026-12-12T20:25:42.523Z" hostname="" tests="1" failures="0" skipped="0" time="0.786" errors="0">
+<testcase name="search page lists enriched contacts for a company query" classname="search.spec.ts" time="0.786">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|test-results/search-search-page-lists-e-6b40d-ontacts-for-a-company-query/test-finished-1.png]]

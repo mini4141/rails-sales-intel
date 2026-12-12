@@ -15,9 +15,9 @@ tests/test_score.py::test_score_endpoint_and_metrics PASSED              [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 ../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
-  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /srv/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/srv/pytest-cache-files-z0yf2lpp'
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /srv/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/srv/pytest-cache-files-8xgtax_k'
     config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ------------------ generated xml file: /out/pytest-junit.xml -------------------
-======================== 3 passed, 2 warnings in 0.77s =========================
+======================== 3 passed, 2 warnings in 0.52s =========================

@@ -1,7 +1,7 @@
-#14 0.487 > tsc -b && vite build
-#14 3.762 vite v5.4.21 building for production...
-#14 4.977 ✓ 32 modules transformed.
-#14 5.232 dist/index.html                   0.40 kB │ gzip:  0.27 kB
-#14 5.232 dist/assets/index-CKXIbbeB.css    1.32 kB │ gzip:  0.57 kB
-#14 5.232 dist/assets/index-DqNg1VzU.js   145.74 kB │ gzip: 46.92 kB
-#14 5.234 ✓ built in 1.42s
+#14 0.562 > tsc -b && vite build
+#14 3.587 vite v5.4.21 building for production...
+#14 4.553 ✓ 32 modules transformed.
+#14 4.717 dist/index.html                   0.40 kB │ gzip:  0.27 kB
+#14 4.717 dist/assets/index-CKXIbbeB.css    1.32 kB │ gzip:  0.57 kB
+#14 4.717 dist/assets/index-DqNg1VzU.js   145.74 kB │ gzip: 46.92 kB
+#14 4.718 ✓ built in 1.09s
