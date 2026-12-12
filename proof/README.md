@@ -27,20 +27,20 @@ Every artifact was captured by a script (`scripts/capture-proof.sh`, `scripts/te
 
 ## phase2-cloud
 
-- [`screenshots/cloud-01-search.png`](phase2-cloud/screenshots/cloud-01-search.png): React page on the public AWS load balancer, results from Elasticsearch on EKS (missing)
-- [`screenshots/cloud-02-sidekiq.png`](phase2-cloud/screenshots/cloud-02-sidekiq.png): Sidekiq dashboard on EKS (Redis is ElastiCache) after the import (missing)
-- [`screenshots/cloud-03-grafana.png`](phase2-cloud/screenshots/cloud-03-grafana.png): Grafana on EKS: the import's queue drain and job rates (missing)
-- [`logs/cloud-import.txt`](phase2-cloud/logs/cloud-import.txt): 500-row import on EKS: CSV in S3 through IRSA, contacts in DocumentDB, enriched, searchable (missing)
-- [`logs/cloud-queue-drain.txt`](phase2-cloud/logs/cloud-queue-drain.txt): Queue drain of the cloud import, second by second (missing)
-- [`logs/cloud-mongo-count.txt`](phase2-cloud/logs/cloud-mongo-count.txt): Amazon DocumentDB: 500 contacts, all scored, aggregation per company (missing)
-- [`logs/cloud-es-query.txt`](phase2-cloud/logs/cloud-es-query.txt): Elasticsearch on EKS: query, filter, aggregation (missing)
-- [`logs/cloud-api-search.txt`](phase2-cloud/logs/cloud-api-search.txt): REST search on the public endpoint, second answer from ElastiCache (missing)
-- [`logs/cloud-prometheus-jobs.txt`](phase2-cloud/logs/cloud-prometheus-jobs.txt): Prometheus on EKS: Sidekiq job metrics (missing)
-- [`tests/k6.txt`](phase2-cloud/tests/k6.txt): k6 against the public endpoint (missing)
-- [`tests/playwright.txt`](phase2-cloud/tests/playwright.txt): Playwright search-page test against the public endpoint (missing)
-- [`resources.txt`](phase2-cloud/resources.txt): Terraform state and describe calls: VPC, EKS, ECR, DocumentDB, ElastiCache, S3, IRSA, CLB (missing)
+- [`screenshots/cloud-01-search.png`](phase2-cloud/screenshots/cloud-01-search.png): React page on the public AWS load balancer, results from Elasticsearch on EKS
+- [`screenshots/cloud-02-sidekiq.png`](phase2-cloud/screenshots/cloud-02-sidekiq.png): Sidekiq dashboard on EKS (Redis is ElastiCache) after the import
+- [`screenshots/cloud-03-grafana.png`](phase2-cloud/screenshots/cloud-03-grafana.png): Grafana on EKS: the import's queue drain and job rates
+- [`logs/cloud-import.txt`](phase2-cloud/logs/cloud-import.txt): 500-row import on EKS: CSV in S3 through IRSA, contacts in DocumentDB, enriched, searchable
+- [`logs/cloud-queue-drain.txt`](phase2-cloud/logs/cloud-queue-drain.txt): Queue drain of the cloud import, second by second
+- [`logs/cloud-mongo-count.txt`](phase2-cloud/logs/cloud-mongo-count.txt): Amazon DocumentDB: 500 contacts, all scored, aggregation per company
+- [`logs/cloud-es-query.txt`](phase2-cloud/logs/cloud-es-query.txt): Elasticsearch on EKS: query, filter, aggregation
+- [`logs/cloud-api-search.txt`](phase2-cloud/logs/cloud-api-search.txt): REST search on the public endpoint, second answer from ElastiCache
+- [`logs/cloud-prometheus-jobs.txt`](phase2-cloud/logs/cloud-prometheus-jobs.txt): Prometheus on EKS: Sidekiq job metrics
+- [`tests/k6.txt`](phase2-cloud/tests/k6.txt): k6 against the public endpoint
+- [`tests/playwright.txt`](phase2-cloud/tests/playwright.txt): Playwright search-page test against the public endpoint
+- [`resources.txt`](phase2-cloud/resources.txt): Terraform state and describe calls: VPC, EKS, ECR, DocumentDB, ElastiCache, S3, IRSA, CLB
 
 ## phase3-destroy
 
-- [`verify-destroyed.txt`](phase3-destroy/verify-destroyed.txt): After destroy: no EKS, EC2, EBS, load balancer, DocumentDB, ElastiCache, ECR, S3 or VPC left (missing)
-- [`destroy.txt`](phase3-destroy/destroy.txt): Output of scripts/destroy.sh (missing)
+- [`verify-destroyed.txt`](phase3-destroy/verify-destroyed.txt): After destroy: no EKS, EC2, EBS, load balancer, DocumentDB, ElastiCache, ECR, S3 or VPC left
+- [`destroy.txt`](phase3-destroy/destroy.txt): Output of scripts/destroy.sh

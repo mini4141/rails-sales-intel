@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window: not started.
+Cloud window: started 2026-12-12T20:30:06Z (first resource created by `scripts/deploy.sh`), hard limit 2 hours. Destroy finished 2026-12-12T21:13:12Z (43 minutes); `verify-destroyed.sh` exit 0.
 
 ## Disk baseline (2026-12-12T19:30Z, before Phase 0)
 
@@ -10,7 +10,6 @@ Cloud window: not started.
 - Caches: npm cache 2.0 GB, `.terraform.d` 1.8 GB (plugin cache: aws 5.100.0 and 6.74.0, random 3.9.1, archive, azurerm, time), pip cache 147 MB, no gem cache on the host. This project builds in containers, keeps gems in a labelled volume and Helm and Terraform files in the repo (`.local/`, `infra/.terraform`).
 
 ## Coverage matrix (SPECS.md section 2)
-Terraform row is ticked with Phase 2 (resources.txt).
 - [x] Ruby on Rails API: `api/` -> `logs/rspec.txt`
 - [x] MongoDB data store: Mongoid models -> `logs/mongo-count.txt`
 - [x] Redis and background jobs (Sidekiq): `api/app/jobs` -> `screenshots/02-sidekiq.png`
@@ -19,7 +18,7 @@ Terraform row is ticked with Phase 2 (resources.txt).
 - [x] Python service: `scoring/` -> `logs/pytest.txt`
 - [x] REST APIs: `api/` routes -> `logs/rspec.txt`
 - [x] Docker and Kubernetes, Helm: `charts/` -> `logs/helm-lint.txt`
-- [ ] Terraform and cloud (GCP mapped to AWS): `infra/` -> `phase2-cloud/resources.txt`
+- [x] Terraform and cloud (GCP mapped to AWS): `infra/` -> `phase2-cloud/resources.txt`
 - [x] Performance and caching: Redis cache, k6 check -> `logs/k6.txt`
 - [x] Monitoring: `observability/` -> `screenshots/03-grafana.png`
 - [x] CI/CD: `.github/workflows` -> `screenshots/04-ci.png`
@@ -36,12 +35,13 @@ Done 2026-12-12 at add7533: test-all green (RSpec 8, pytest 3, TypeScript build,
 - [x] `scripts/test-all.sh` green, CI green on `main`
 
 ## Phase 2: cloud (SPECS.md section 10)
-- [ ] `screenshots/01-cloud-search.png`, `02-cloud-grafana.png`
-- [ ] `logs/cloud-import.txt`, `resources.txt`
+DocumentDB could not be created: the account's organization SCP explicitly denies `rds:CreateDBCluster`. MongoDB 7.0 ran as a pod on EKS (same driver); the DocumentDB Terraform stays behind `enable_documentdb` (docs/DECISIONS.md). First Prometheus install failed (scrape timeout above the 5 s interval), fixed and reinstalled. Cloud proof complete: 500 contacts in 10 s, CSV in S3 through IRSA, Redis on ElastiCache, k6 and Playwright green on the public endpoint. The cloud import log is `logs/cloud-import.txt`; screenshots are named `cloud-01-search.png`, `cloud-02-sidekiq.png`, `cloud-03-grafana.png`.
+- [x] `screenshots/01-cloud-search.png`, `02-cloud-grafana.png`
+- [x] `logs/cloud-import.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS.md section 11)
-- [ ] `destroy.sh` deletes Helm releases and LoadBalancers, empties S3 and ECR, runs `terraform destroy`
-- [ ] `verify-destroyed.sh`: no EKS, DocumentDB, ElastiCache, load balancers or volumes
+- [x] `destroy.sh` deletes Helm releases and LoadBalancers, empties S3 and ECR, runs `terraform destroy`
+- [x] `verify-destroyed.sh`: no EKS, DocumentDB, ElastiCache, load balancers or volumes
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`, `README.md`
+- [x] `docs/PORTFOLIO.md`, `README.md`

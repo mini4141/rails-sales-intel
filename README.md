@@ -7,7 +7,7 @@ A B2B sales-intelligence app. Upload a CSV of contacts; a Rails API stores them 
 ```mermaid
 flowchart LR
   W[React search page<br/>nginx] -->|/api| API[Rails 7.1 API<br/>Mongoid, Rack::Attack]
-  API --> MG[(MongoDB<br/>DocumentDB on AWS)]
+  API --> MG[(MongoDB)]
   API --> RD[(Redis<br/>ElastiCache on AWS)]
   API -->|CSV| S3[(volume<br/>S3 on AWS)]
   RD --> SK[Sidekiq workers]
@@ -26,7 +26,7 @@ flowchart LR
 | Search page | `web/` | React 18, TypeScript, Vite, nginx |
 | Kubernetes | `charts/sales-intel` | Helm chart (kind locally, EKS in the cloud) |
 | Observability | `observability/` | Prometheus, Grafana dashboard |
-| Cloud | `infra/` | Terraform: VPC, EKS, ECR, DocumentDB, ElastiCache Redis, S3, IRSA |
+| Cloud | `infra/` | Terraform: VPC, EKS, ECR, ElastiCache Redis, S3, IRSA; DocumentDB behind a flag (denied by the test account's SCP, MongoDB ran on EKS) |
 | CI | `.github/workflows/ci.yml` | RSpec, pytest, TypeScript build, lint, Compose e2e with Playwright and k6 |
 
 ## API

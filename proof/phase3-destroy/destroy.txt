@@ -1,0 +1,1228 @@
+[21:05:56] cluster cleanup: app release (its LoadBalancer), monitoring
+release "sales-intel" uninstalled
+release "grafana" uninstalled
+release "prometheus" uninstalled
+[21:06:38] wait for load balancers in the VPC to go
+[21:06:46] empty the import bucket
+[21:06:49] terraform destroy
+random_id.bucket: Refreshing state... [id=EV3E]
+data.aws_availability_zones.available: Reading...
+aws_iam_role.node: Refreshing state... [id=rails-sales-intel-node]
+aws_iam_role.cluster: Refreshing state... [id=rails-sales-intel-cluster]
+aws_ecr_repository.images["api"]: Refreshing state... [id=rails-sales-intel/api]
+aws_ecr_repository.images["web"]: Refreshing state... [id=rails-sales-intel/web]
+aws_vpc.main: Refreshing state... [id=vpc-0796ae8a3882da48d]
+aws_ecr_repository.images["scoring"]: Refreshing state... [id=rails-sales-intel/scoring]
+aws_s3_bucket.imports: Refreshing state... [id=rails-sales-intel-imports-115dc4]
+aws_launch_template.node: Refreshing state... [id=lt-04616d4d7e56fc2c6]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Refreshing state... [id=rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+aws_iam_role_policy_attachment.cluster: Refreshing state... [id=rails-sales-intel-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+aws_internet_gateway.main: Refreshing state... [id=igw-0f26ec700654925eb]
+aws_subnet.public[1]: Refreshing state... [id=subnet-05f2a8bcd6cfee03e]
+aws_subnet.public[0]: Refreshing state... [id=subnet-0d4e817b61577b0c7]
+aws_security_group.data: Refreshing state... [id=sg-0148f9c7256fe4e45]
+aws_route_table.public: Refreshing state... [id=rtb-0dcc790696fb1faed]
+aws_elasticache_subnet_group.main: Refreshing state... [id=rails-sales-intel]
+aws_eks_cluster.main: Refreshing state... [id=rails-sales-intel]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-047324dd41871a334]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-097245c89be562d05]
+aws_iam_openid_connect_provider.eks: Refreshing state... [id=arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93]
+aws_eks_addon.vpc_cni: Refreshing state... [id=rails-sales-intel:vpc-cni]
+aws_iam_role.app: Refreshing state... [id=rails-sales-intel-app]
+aws_eks_node_group.main: Refreshing state... [id=rails-sales-intel:default]
+aws_s3_bucket_public_access_block.imports: Refreshing state... [id=rails-sales-intel-imports-115dc4]
+aws_s3_bucket_lifecycle_configuration.imports: Refreshing state... [id=rails-sales-intel-imports-115dc4]
+aws_elasticache_cluster.redis: Refreshing state... [id=rails-sales-intel]
+aws_eks_addon.after_nodes["kube-proxy"]: Refreshing state... [id=rails-sales-intel:kube-proxy]
+aws_eks_addon.after_nodes["coredns"]: Refreshing state... [id=rails-sales-intel:coredns]
+aws_iam_role_policy.app_imports: Refreshing state... [id=rails-sales-intel-app:imports]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_ecr_repository.images["api"] will be destroyed
+  - resource "aws_ecr_repository" "images" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/rails-sales-intel/api" -> null
+      - force_delete         = true -> null
+      - id                   = "rails-sales-intel/api" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "rails-sales-intel/api" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel/api" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.images["scoring"] will be destroyed
+  - resource "aws_ecr_repository" "images" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/rails-sales-intel/scoring" -> null
+      - force_delete         = true -> null
+      - id                   = "rails-sales-intel/scoring" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "rails-sales-intel/scoring" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel/scoring" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.images["web"] will be destroyed
+  - resource "aws_ecr_repository" "images" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/rails-sales-intel/web" -> null
+      - force_delete         = true -> null
+      - id                   = "rails-sales-intel/web" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "rails-sales-intel/web" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel/web" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_eks_addon.after_nodes["coredns"] will be destroyed
+  - resource "aws_eks_addon" "after_nodes" {
+      - addon_name                  = "coredns" -> null
+      - addon_version               = "v1.13.2-eksbuild.82" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<account-id>:addon/rails-sales-intel/coredns/92d135fe-5ccd-4ad0-fa9f-e409adf3262a" -> null
+      - cluster_name                = "rails-sales-intel" -> null
+      - created_at                  = "2026-12-12T20:40:54Z" -> null
+      - id                          = "rails-sales-intel:coredns" -> null
+      - modified_at                 = "2026-12-12T20:41:06Z" -> null
+      - region                      = "ap-southeast-2" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - namespace_config {
+          - namespace = "kube-system" -> null
+        }
+    }
+
+  # aws_eks_addon.after_nodes["kube-proxy"] will be destroyed
+  - resource "aws_eks_addon" "after_nodes" {
+      - addon_name                  = "kube-proxy" -> null
+      - addon_version               = "v1.35.3-eksbuild.75" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<account-id>:addon/rails-sales-intel/kube-proxy/80d135fe-5ccb-ec3d-0504-179401a05d61" -> null
+      - cluster_name                = "rails-sales-intel" -> null
+      - created_at                  = "2026-12-12T20:40:54Z" -> null
+      - id                          = "rails-sales-intel:kube-proxy" -> null
+      - modified_at                 = "2026-12-12T20:41:10Z" -> null
+      - region                      = "ap-southeast-2" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - namespace_config {
+          - namespace = "kube-system" -> null
+        }
+    }
+
+  # aws_eks_addon.vpc_cni will be destroyed
+  - resource "aws_eks_addon" "vpc_cni" {
+      - addon_name                  = "vpc-cni" -> null
+      - addon_version               = "v1.23.3-eksbuild.2" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<account-id>:addon/rails-sales-intel/vpc-cni/56d135fd-8a15-5d33-0fbe-b8834c39a11b" -> null
+      - cluster_name                = "rails-sales-intel" -> null
+      - configuration_values        = jsonencode(
+            {
+              - env = {
+                  - ENABLE_PREFIX_DELEGATION = "true"
+                  - WARM_PREFIX_TARGET       = "1"
+                }
+            }
+        ) -> null
+      - created_at                  = "2026-12-12T20:39:06Z" -> null
+      - id                          = "rails-sales-intel:vpc-cni" -> null
+      - modified_at                 = "2026-12-12T20:39:23Z" -> null
+      - region                      = "ap-southeast-2" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - resolve_conflicts_on_update = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - namespace_config {
+          - namespace = "kube-system" -> null
+        }
+    }
+
+  # aws_eks_cluster.main will be destroyed
+  - resource "aws_eks_cluster" "main" {
+      - arn                           = "arn:aws:eks:ap-southeast-2:<account-id>:cluster/rails-sales-intel" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNakNDQWhxZ0F3SUJBZ0lSQU5FSjdsVHpZUzQvU1JmL04waGoyN1l3RFFZSktvWklodmNOQVFFTEJRQXcKSnpFUU1BNEdBMVVFQ2hNSFFWZFRJRVZMVXpFVE1CRUdBMVVFQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeQpNVEl5TURNd05USmFGdzB6TVRFeU1URXlNRE13TlRKYU1DY3hFREFPQmdOVkJBb1RCMEZYVXlCRlMxTXhFekFSCkJnTlZCQU1UQ210MVltVnlibVYwWlhNd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUIKQVFDN2Q5RTBCRmwxOFpBNGZxcEc1TFJ4dzVyWGVtUGg1VVV2TTQ0SWVEVThNK01ISWpxV1BUUzRxOVNjS1ZSRApERHAvcGFHZFg1czBqNkplaUh1dER3SnVHdmtUeU1NZzgxYlNsYTZmckg1WXUyb2FZS0I0STQ3MHJEblo0RXFqCml4WlZqU1BrenFjN0dTOEpjWXM5d1NFWTNpNzJmYW1yVWo3K0NOdEwyMmFXMzZVeThoUUc5RWcyOGs0TzA0RW4KMzI4bVMxbkhoTndXOWVRYVhwWjk0cjg5MSt0a0FLRGZPcUdYSmlQaEFKLzFmZHF5WnNCcDNXZnZVdVNnVXJUeQpsNElHMTZ0NEkxZGFUZStoaWhuNjNYbkdqNWtSZHpZRDFMV3ROSkZ4QWkyOEp3elEyZjZTam03bSsrdHBFSlFvCmNBeU13Umwyay82Nkl6VVZ6UVMxTjFpcEFnTUJBQUdqV1RCWE1BNEdBMVVkRHdFQi93UUVBd0lDcERBUEJnTlYKSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCUnZiSW41cFFKNnZjUVFZbExxcDRSdTZ4M1RkVEFWQmdOVgpIUkVFRGpBTWdncHJkV0psY201bGRHVnpNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUMxOWlES1o2UmxwazAzCk91REp4bTNEa25oR0JSNUp5OUFtcURzUU0vSi8vZXNFTWF2MnVFVDd3cFg4aElOaUdqUzhnVWc2NGdBTTVma3QKYm4zQWpWWDlBTGRUZENvaDhoVTAvWTJteVFlbXdSSXFjMXkxSUk4bTFETWJGTVY0U1U5REZSSE1NclNYcytOMgozYmliTENJNi8wby9Qbm9keW83VlFBVVltUWMxOVRzN2oydnBUczBGOVdzZVNxUjhHMDZ4OTF1WUd6TVJrS2pKCjMzTENuUGg0aExnTVYzUldDN3JPd1BFbDEwcll0eHEwdm1IY0xIS3Fjd1Y2Qm1YMlZmb1FxZ3pKMGVLVkl4dWwKVFJEeHlrdHZjdG5hTWF2TDlQblZ2RGxHMUtqMWFaNGJJV2JnUEhyK0FjU1g1NzAvcktSNEE1U1lFQW9QT2pzTgp2WXlJSWxMYQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] -> null
+      - created_at                    = "2026-12-12T20:30:44Z" -> null
+      - deletion_protection           = false -> null
+      - enabled_cluster_log_types     = [] -> null
+      - endpoint                      = "https://D80B3DD5C8E376D614160DB12B35DD93.gr7.ap-southeast-2.eks.amazonaws.com" -> null
+      - id                            = "rails-sales-intel" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "rails-sales-intel" -> null
+      - platform_version              = "eks.29" -> null
+      - region                        = "ap-southeast-2" -> null
+      - role_arn                      = "arn:aws:iam::<account-id>:role/rails-sales-intel-cluster" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - version                       = "1.35" -> null
+
+      - access_config {
+          - authentication_mode                         = "API" -> null
+          - bootstrap_cluster_creator_admin_permissions = true -> null
+        }
+
+      - compute_config {
+          - enabled       = false -> null
+          - node_pools    = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - control_plane_scaling_config {
+          - tier = "standard" -> null
+        }
+
+      - kube_api_server_config {
+          - event_ttl = "60m" -> null
+
+          - service_node_port_range {
+              - max_port = 32767 -> null
+              - min_port = 30000 -> null
+            }
+        }
+
+      - kube_controller_manager_config {
+          - horizontal_pod_autoscaler_controller_config {
+              - horizontal_pod_autoscaler_sync_period = "15s" -> null
+            }
+          - pod_gc_controller_config {
+              - terminated_pod_gc_threshold = 12500 -> null
+            }
+        }
+
+      - kube_scheduler_config {
+          - node_resources_fit {
+              - scoring_strategy {
+                  - type = "LeastAllocated" -> null
+
+                  - resource {
+                      - name   = "cpu" -> null
+                      - weight = 1 -> null
+                    }
+                  - resource {
+                      - name   = "memory" -> null
+                      - weight = 1 -> null
+                    }
+                }
+            }
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "172.20.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+
+          - elastic_load_balancing {
+              - enabled = false -> null
+            }
+        }
+
+      - storage_config {
+          - block_storage {
+              - enabled = false -> null
+            }
+        }
+
+      - upgrade_policy {
+          - support_type = "EXTENDED" -> null
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-0ff060445be484fdf" -> null
+          - control_plane_egress_mode = "AWS_MANAGED" -> null
+          - endpoint_private_access   = true -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "0.0.0.0/0",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-05f2a8bcd6cfee03e",
+              - "subnet-0d4e817b61577b0c7",
+            ] -> null
+          - vpc_id                    = "vpc-0796ae8a3882da48d" -> null
+        }
+    }
+
+  # aws_eks_node_group.main will be destroyed
+  - resource "aws_eks_node_group" "main" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-southeast-2:<account-id>:nodegroup/rails-sales-intel/default/c8d135fd-bdb4-4933-a041-ac61c5096e72" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "rails-sales-intel" -> null
+      - disk_size              = 0 -> null
+      - id                     = "rails-sales-intel:default" -> null
+      - instance_types         = [
+          - "m7i-flex.large",
+        ] -> null
+      - labels                 = {} -> null
+      - node_group_name        = "default" -> null
+      - node_role_arn          = "arn:aws:iam::<account-id>:role/rails-sales-intel-node" -> null
+      - region                 = "ap-southeast-2" -> null
+      - release_version        = "1.35.11-20261210" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-default-c8d135fd-bdb4-4933-a041-ac61c5096e72"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-05f2a8bcd6cfee03e",
+          - "subnet-0d4e817b61577b0c7",
+        ] -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - version                = "1.35" -> null
+        # (1 unchanged attribute hidden)
+
+      - launch_template {
+          - id      = "lt-04616d4d7e56fc2c6" -> null
+          - name    = "rails-sales-intel-node-01aaca7bd4fa6607e11b7dcfb7" -> null
+          - version = "1" -> null
+        }
+
+      - scaling_config {
+          - desired_size = 1 -> null
+          - max_size     = 1 -> null
+          - min_size     = 1 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_elasticache_cluster.redis will be destroyed
+  - resource "aws_elasticache_cluster" "redis" {
+      - apply_immediately          = true -> null
+      - arn                        = "arn:aws:elasticache:ap-southeast-2:<account-id>:cluster:rails-sales-intel" -> null
+      - auto_minor_version_upgrade = "true" -> null
+      - availability_zone          = "ap-southeast-2a" -> null
+      - az_mode                    = "single-az" -> null
+      - cache_nodes                = [
+          - {
+              - address           = "rails-sales-intel.vlybpc.0001.apse2.cache.amazonaws.com"
+              - availability_zone = "ap-southeast-2a"
+              - id                = "0001"
+              - port              = 6379
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - cluster_id                 = "rails-sales-intel" -> null
+      - engine                     = "redis" -> null
+      - engine_version             = "7.1" -> null
+      - engine_version_actual      = "7.1.0" -> null
+      - id                         = "rails-sales-intel" -> null
+      - ip_discovery               = "ipv4" -> null
+      - maintenance_window         = "sun:18:30-sun:19:30" -> null
+      - network_type               = "ipv4" -> null
+      - node_type                  = "cache.t4g.micro" -> null
+      - num_cache_nodes            = 1 -> null
+      - parameter_group_name       = "default.redis7" -> null
+      - port                       = 6379 -> null
+      - region                     = "ap-southeast-2" -> null
+      - security_group_ids         = [
+          - "sg-0148f9c7256fe4e45",
+        ] -> null
+      - snapshot_retention_limit   = 0 -> null
+      - snapshot_window            = "14:00-15:00" -> null
+      - subnet_group_name          = "rails-sales-intel" -> null
+      - tags                       = {} -> null
+      - tags_all                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - transit_encryption_enabled = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_elasticache_subnet_group.main will be destroyed
+  - resource "aws_elasticache_subnet_group" "main" {
+      - arn         = "arn:aws:elasticache:ap-southeast-2:<account-id>:subnetgroup:rails-sales-intel" -> null
+      - description = "Managed by Terraform" -> null
+      - id          = "rails-sales-intel" -> null
+      - name        = "rails-sales-intel" -> null
+      - region      = "ap-southeast-2" -> null
+      - subnet_ids  = [
+          - "subnet-05f2a8bcd6cfee03e",
+          - "subnet-0d4e817b61577b0c7",
+        ] -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - vpc_id      = "vpc-0796ae8a3882da48d" -> null
+    }
+
+  # aws_iam_openid_connect_provider.eks will be destroyed
+  - resource "aws_iam_openid_connect_provider" "eks" {
+      - arn             = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93" -> null
+      - client_id_list  = [
+          - "sts.amazonaws.com",
+        ] -> null
+      - id              = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93" -> null
+      - tags            = {} -> null
+      - tags_all        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - thumbprint_list = [
+          - "9e99a48a9960b14926bb7f3b02e22da2b0ab7280",
+        ] -> null
+      - url             = "oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93" -> null
+    }
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::<account-id>:role/rails-sales-intel-app" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93:aud" = "sts.amazonaws.com"
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93:sub" = "system:serviceaccount:default:sales-intel-app"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T20:39:08Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "rails-sales-intel-app" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "rails-sales-intel-app" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTQTYRTIGAM" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "imports" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:PutObject",
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::rails-sales-intel-imports-115dc4/imports/*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.cluster will be destroyed
+  - resource "aws_iam_role" "cluster" {
+      - arn                   = "arn:aws:iam::<account-id>:role/rails-sales-intel-cluster" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "sts:AssumeRole",
+                          - "sts:TagSession",
+                        ]
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T20:30:26Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "rails-sales-intel-cluster" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "rails-sales-intel-cluster" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTWHETNVZJ5" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.node will be destroyed
+  - resource "aws_iam_role" "node" {
+      - arn                   = "arn:aws:iam::<account-id>:role/rails-sales-intel-node" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T20:30:26Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "rails-sales-intel-node" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          - "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          - "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "rails-sales-intel-node" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTQC3G2KK5Q" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy.app_imports will be destroyed
+  - resource "aws_iam_role_policy" "app_imports" {
+      - id          = "rails-sales-intel-app:imports" -> null
+      - name        = "imports" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:PutObject",
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::rails-sales-intel-imports-115dc4/imports/*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "rails-sales-intel-app" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.cluster will be destroyed
+  - resource "aws_iam_role_policy_attachment" "cluster" {
+      - id         = "rails-sales-intel-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - role       = "rails-sales-intel-cluster" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - role       = "rails-sales-intel-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - role       = "rails-sales-intel-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - role       = "rails-sales-intel-node" -> null
+    }
+
+  # aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:<account-id>:internet-gateway/igw-0f26ec700654925eb" -> null
+      - id       = "igw-0f26ec700654925eb" -> null
+      - owner_id = "<account-id>" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {
+          - "Name" = "rails-sales-intel"
+        } -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "rails-sales-intel"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - vpc_id   = "vpc-0796ae8a3882da48d" -> null
+    }
+
+  # aws_launch_template.node will be destroyed
+  - resource "aws_launch_template" "node" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account-id>:launch-template/lt-04616d4d7e56fc2c6" -> null
+      - default_version                      = 1 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - id                                   = "lt-04616d4d7e56fc2c6" -> null
+      - latest_version                       = 1 -> null
+      - name                                 = "rails-sales-intel-node-01aaca7bd4fa6607e11b7dcfb7" -> null
+      - name_prefix                          = "rails-sales-intel-node-" -> null
+      - region                               = "ap-southeast-2" -> null
+      - security_group_names                 = [] -> null
+      - tags                                 = {} -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - user_data                            = "TUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvbWl4ZWQ7IGJvdW5kYXJ5PSJCT1VOREFSWSIKCi0tQk9VTkRBUlkKQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9ub2RlLmVrcy5hd3MKCmFwaVZlcnNpb246IG5vZGUuZWtzLmF3cy92MWFscGhhMQpraW5kOiBOb2RlQ29uZmlnCnNwZWM6CiAga3ViZWxldDoKICAgIGNvbmZpZzoKICAgICAgbWF4UG9kczogNDAKCi0tQk9VTkRBUlktLQo=" -> null
+      - vpc_security_group_ids               = [] -> null
+        # (8 unchanged attributes hidden)
+
+      - block_device_mappings {
+          - device_name  = "/dev/xvda" -> null
+            # (2 unchanged attributes hidden)
+
+          - ebs {
+              - delete_on_termination      = "true" -> null
+              - iops                       = 0 -> null
+              - throughput                 = 0 -> null
+              - volume_initialization_rate = 0 -> null
+              - volume_size                = 30 -> null
+              - volume_type                = "gp3" -> null
+                # (3 unchanged attributes hidden)
+            }
+        }
+
+      - metadata_options {
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - tag_specifications {
+          - resource_type = "instance" -> null
+          - tags          = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Name"      = "rails-sales-intel-node"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "rails-sales-intel"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "volume" -> null
+          - tags          = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "rails-sales-intel"
+            } -> null
+        }
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:<account-id>:route-table/rtb-0dcc790696fb1faed" -> null
+      - id               = "rtb-0dcc790696fb1faed" -> null
+      - owner_id         = "<account-id>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0f26ec700654925eb"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "rails-sales-intel-public"
+        } -> null
+      - tags_all         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "rails-sales-intel-public"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - vpc_id           = "vpc-0796ae8a3882da48d" -> null
+    }
+
+  # aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-097245c89be562d05" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0dcc790696fb1faed" -> null
+      - subnet_id      = "subnet-0d4e817b61577b0c7" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-047324dd41871a334" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0dcc790696fb1faed" -> null
+      - subnet_id      = "subnet-05f2a8bcd6cfee03e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.imports will be destroyed
+  - resource "aws_s3_bucket" "imports" {
+      - arn                         = "arn:aws:s3:::rails-sales-intel-imports-115dc4" -> null
+      - bucket                      = "rails-sales-intel-imports-115dc4" -> null
+      - bucket_domain_name          = "rails-sales-intel-imports-115dc4.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "rails-sales-intel-imports-115dc4.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "rails-sales-intel-imports-115dc4" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "976a2444ae947687fe05a9dcc7e5de1a5e03fa9ccf7a3a09cec8fd013cafc38e" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 0 -> null
+          - enabled                                = true -> null
+          - id                                     = "expire-imports" -> null
+          - tags                                   = {} -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 1 -> null
+              - expired_object_delete_marker = false -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.imports will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "imports" {
+      - bucket                                 = "rails-sales-intel-imports-115dc4" -> null
+      - id                                     = "rails-sales-intel-imports-115dc4" -> null
+      - region                                 = "ap-southeast-2" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "expire-imports" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 1 -> null
+              - expired_object_delete_marker = false -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.imports will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "imports" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "rails-sales-intel-imports-115dc4" -> null
+      - id                      = "rails-sales-intel-imports-115dc4" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "ap-southeast-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_security_group.data will be destroyed
+  - resource "aws_security_group" "data" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account-id>:security-group/sg-0148f9c7256fe4e45" -> null
+      - description            = "DocumentDB and Redis, reachable from inside the VPC only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0148f9c7256fe4e45" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.60.0.0/16",
+                ]
+              - description      = "DocumentDB from the VPC"
+              - from_port        = 27017
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 27017
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.60.0.0/16",
+                ]
+              - description      = "Redis from the VPC"
+              - from_port        = 6379
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 6379
+            },
+        ] -> null
+      - name                   = "rails-sales-intel-data" -> null
+      - owner_id               = "<account-id>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+      - vpc_id                 = "vpc-0796ae8a3882da48d" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-0d4e817b61577b0c7" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.60.0.0/20" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0d4e817b61577b0c7" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name"                                    = "rails-sales-intel-public-0"
+          - "kubernetes.io/cluster/rails-sales-intel" = "shared"
+          - "kubernetes.io/role/elb"                  = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                               = "true"
+          - "ManagedBy"                               = "terraform"
+          - "Name"                                    = "rails-sales-intel-public-0"
+          - "Owner"                                   = "alvieirvansyah"
+          - "Project"                                 = "rails-sales-intel"
+          - "kubernetes.io/cluster/rails-sales-intel" = "shared"
+          - "kubernetes.io/role/elb"                  = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0796ae8a3882da48d" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-05f2a8bcd6cfee03e" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.60.16.0/20" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05f2a8bcd6cfee03e" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name"                                    = "rails-sales-intel-public-1"
+          - "kubernetes.io/cluster/rails-sales-intel" = "shared"
+          - "kubernetes.io/role/elb"                  = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                               = "true"
+          - "ManagedBy"                               = "terraform"
+          - "Name"                                    = "rails-sales-intel-public-1"
+          - "Owner"                                   = "alvieirvansyah"
+          - "Project"                                 = "rails-sales-intel"
+          - "kubernetes.io/cluster/rails-sales-intel" = "shared"
+          - "kubernetes.io/role/elb"                  = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0796ae8a3882da48d" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account-id>:vpc/vpc-0796ae8a3882da48d" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.60.0.0/16" -> null
+      - default_network_acl_id               = "acl-07f455796cee932f5" -> null
+      - default_route_table_id               = "rtb-006681b0f58192e9d" -> null
+      - default_security_group_id            = "sg-089a9bc55505527cc" -> null
+      - dhcp_options_id                      = "dopt-0cc6daaaa6dc5ca73" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0796ae8a3882da48d" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-006681b0f58192e9d" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "<account-id>" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Name" = "rails-sales-intel"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "rails-sales-intel"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "rails-sales-intel"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # random_id.bucket will be destroyed
+  - resource "random_id" "bucket" {
+      - b64_std     = "EV3E" -> null
+      - b64_url     = "EV3E" -> null
+      - byte_length = 3 -> null
+      - dec         = "1138116" -> null
+      - hex         = "115dc4" -> null
+      - id          = "EV3E" -> null
+    }
+
+Plan: 0 to add, 0 to change, 32 to destroy.
+
+Changes to Outputs:
+  - app_role_arn   = "arn:aws:iam::<account-id>:role/rails-sales-intel-app" -> null
+  - cluster_name   = "rails-sales-intel" -> null
+  - docdb_endpoint = "" -> null
+  - ecr_prefix     = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel" -> null
+  - ecr_registry   = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com" -> null
+  - import_bucket  = "rails-sales-intel-imports-115dc4" -> null
+  - redis_endpoint = "rails-sales-intel.vlybpc.0001.apse2.cache.amazonaws.com" -> null
+  - region         = "ap-southeast-2" -> null
+aws_route_table_association.public[1]: Destroying... [id=rtbassoc-047324dd41871a334]
+aws_s3_bucket_public_access_block.imports: Destroying... [id=rails-sales-intel-imports-115dc4]
+aws_eks_addon.after_nodes["kube-proxy"]: Destroying... [id=rails-sales-intel:kube-proxy]
+aws_route_table_association.public[0]: Destroying... [id=rtbassoc-097245c89be562d05]
+aws_ecr_repository.images["scoring"]: Destroying... [id=rails-sales-intel/scoring]
+aws_iam_role_policy.app_imports: Destroying... [id=rails-sales-intel-app:imports]
+aws_eks_addon.after_nodes["coredns"]: Destroying... [id=rails-sales-intel:coredns]
+aws_ecr_repository.images["web"]: Destroying... [id=rails-sales-intel/web]
+aws_ecr_repository.images["api"]: Destroying... [id=rails-sales-intel/api]
+aws_elasticache_cluster.redis: Destroying... [id=rails-sales-intel]
+aws_s3_bucket_public_access_block.imports: Destruction complete after 1s
+aws_s3_bucket_lifecycle_configuration.imports: Destroying... [id=rails-sales-intel-imports-115dc4]
+aws_iam_role_policy.app_imports: Destruction complete after 1s
+aws_iam_role.app: Destroying... [id=rails-sales-intel-app]
+aws_ecr_repository.images["scoring"]: Destruction complete after 1s
+aws_ecr_repository.images["api"]: Destruction complete after 1s
+aws_ecr_repository.images["web"]: Destruction complete after 1s
+aws_route_table_association.public[1]: Destruction complete after 1s
+aws_route_table_association.public[0]: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-0dcc790696fb1faed]
+aws_s3_bucket_lifecycle_configuration.imports: Destruction complete after 0s
+aws_s3_bucket.imports: Destroying... [id=rails-sales-intel-imports-115dc4]
+aws_eks_addon.after_nodes["kube-proxy"]: Destruction complete after 1s
+aws_iam_role.app: Destruction complete after 1s
+aws_iam_openid_connect_provider.eks: Destroying... [id=arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93]
+aws_s3_bucket.imports: Destruction complete after 1s
+random_id.bucket: Destroying... [id=EV3E]
+random_id.bucket: Destruction complete after 0s
+aws_iam_openid_connect_provider.eks: Destruction complete after 0s
+aws_eks_addon.after_nodes["coredns"]: Destruction complete after 2s
+aws_eks_node_group.main: Destroying... [id=rails-sales-intel:default]
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.main: Destroying... [id=igw-0f26ec700654925eb]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 00m10s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 00m10s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 00m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 00m20s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 00m20s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 00m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 00m30s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 00m30s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 00m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 00m40s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 00m40s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 00m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 00m50s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 00m50s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 00m50s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 01m00s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 01m00s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 01m00s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 01m10s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 01m10s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 01m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 01m20s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 01m20s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 01m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 01m30s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 01m30s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 01m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 01m40s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 01m40s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 01m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 01m50s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 01m50s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0f26ec700654925eb, 01m50s elapsed]
+aws_internet_gateway.main: Destruction complete after 1m52s
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 02m00s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 02m00s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 02m10s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 02m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 02m20s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 02m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 02m30s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 02m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 02m40s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 02m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 02m50s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 02m50s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 03m00s elapsed]
+aws_eks_node_group.main: Still destroying... [id=rails-sales-intel:default, 03m00s elapsed]
+aws_eks_node_group.main: Destruction complete after 3m1s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destroying... [id=rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destroying... [id=rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destroying... [id=rails-sales-intel-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+aws_eks_addon.vpc_cni: Destroying... [id=rails-sales-intel:vpc-cni]
+aws_launch_template.node: Destroying... [id=lt-04616d4d7e56fc2c6]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destruction complete after 1s
+aws_iam_role.node: Destroying... [id=rails-sales-intel-node]
+aws_launch_template.node: Destruction complete after 2s
+aws_iam_role.node: Destruction complete after 1s
+aws_eks_addon.vpc_cni: Destruction complete after 2s
+aws_eks_cluster.main: Destroying... [id=rails-sales-intel]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 03m10s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 00m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 03m20s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 00m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 03m30s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 00m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 03m40s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 00m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=rails-sales-intel, 03m50s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 00m50s elapsed]
+aws_elasticache_cluster.redis: Destruction complete after 3m57s
+aws_elasticache_subnet_group.main: Destroying... [id=rails-sales-intel]
+aws_security_group.data: Destroying... [id=sg-0148f9c7256fe4e45]
+aws_elasticache_subnet_group.main: Destruction complete after 1s
+aws_security_group.data: Destruction complete after 2s
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 01m00s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 01m10s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 01m20s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 01m30s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 01m40s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 01m50s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 02m00s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 02m10s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 02m20s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 02m30s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 02m40s elapsed]
+aws_eks_cluster.main: Still destroying... [id=rails-sales-intel, 02m50s elapsed]
+aws_eks_cluster.main: Destruction complete after 2m51s
+aws_iam_role_policy_attachment.cluster: Destroying... [id=rails-sales-intel-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+aws_subnet.public[0]: Destroying... [id=subnet-0d4e817b61577b0c7]
+aws_subnet.public[1]: Destroying... [id=subnet-05f2a8bcd6cfee03e]
+aws_iam_role_policy_attachment.cluster: Destruction complete after 1s
+aws_iam_role.cluster: Destroying... [id=rails-sales-intel-cluster]
+aws_subnet.public[1]: Destruction complete after 2s
+aws_subnet.public[0]: Destruction complete after 2s
+aws_vpc.main: Destroying... [id=vpc-0796ae8a3882da48d]
+aws_iam_role.cluster: Destruction complete after 1s
+aws_vpc.main: Destruction complete after 1s
+
+Destroy complete! Resources: 32 destroyed.
+[21:13:12] destroy finished
