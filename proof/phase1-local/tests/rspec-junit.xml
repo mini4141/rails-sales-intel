@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="rspec" tests="8" skipped="0" failures="0" errors="0" time="2.646929" timestamp="2026-12-12T20:02:47+00:00" hostname="d898849bb786">
+<properties>
+<property name="seed" value="29326"/>
+</properties>
+<testcase classname="spec.jobs.enrich_contact_job_spec" name="EnrichContactJob scores the contact, indexes it and counts it on its import" file="./spec/jobs/enrich_contact_job_spec.rb" time="0.471006"></testcase>
+<testcase classname="spec.requests.contacts_spec" name="Contacts API searches by company name and filters by score" file="./spec/requests/contacts_spec.rb" time="0.376175"></testcase>
+<testcase classname="spec.requests.contacts_spec" name="Contacts API serves a repeated search from the Redis cache" file="./spec/requests/contacts_spec.rb" time="0.369306"></testcase>
+<testcase classname="spec.requests.contacts_spec" name="Contacts API returns one contact by id" file="./spec/requests/contacts_spec.rb" time="0.308855"></testcase>
+<testcase classname="spec.requests.contacts_spec" name="Contacts API rate limits a client with Rack::Attack" file="./spec/requests/contacts_spec.rb" time="0.343099"></testcase>
+<testcase classname="spec.requests.health_spec" name="Health and metrics reports every dependency as ok" file="./spec/requests/health_spec.rb" time="0.217152"></testcase>
+<testcase classname="spec.requests.health_spec" name="Health and metrics exports Prometheus metrics" file="./spec/requests/health_spec.rb" time="0.218729"></testcase>
+<testcase classname="spec.requests.imports_spec" name="Imports API stores the CSV, enqueues one job per row, enriches and indexes every contact" file="./spec/requests/imports_spec.rb" time="0.337227"></testcase>
+</testsuite>

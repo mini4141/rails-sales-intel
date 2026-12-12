@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sales-intel
+description: Rails API, Sidekiq workers, Python scoring, React page and Elasticsearch (MongoDB and Redis in-cluster or external)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

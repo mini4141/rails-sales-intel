@@ -1,0 +1,39 @@
+# Single Elasticsearch pod from the official image (no Bitnami). Data is ephemeral: it is rebuilt from MongoDB.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: elasticsearch
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  serviceName: elasticsearch
+  replicas: 1
+  selector: {matchLabels: {app: elasticsearch}}
+  template:
+    metadata:
+      labels: {app: elasticsearch, project: rails-sales-intel}
+    spec:
+      containers:
+        - name: elasticsearch
+          image: {{ .Values.elasticsearch.image }}
+          env:
+            - {name: discovery.type, value: single-node}
+            - {name: xpack.security.enabled, value: "false"}
+            - {name: node.store.allow_mmap, value: "false"}
+            - {name: ES_JAVA_OPTS, value: "-Xms{{ .Values.elasticsearch.heap }} -Xmx{{ .Values.elasticsearch.heap }}"}
+          ports: [{containerPort: 9200}]
+          readinessProbe:
+            exec: {command: [sh, -c, "curl -sf 'localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s'"]}
+            periodSeconds: 5
+            timeoutSeconds: 5
+          resources: {requests: {cpu: 200m, memory: {{ .Values.elasticsearch.memory }}}, limits: {memory: {{ .Values.elasticsearch.memory }}}}
+          volumeMounts: [{name: data, mountPath: /usr/share/elasticsearch/data}]
+      volumes: [{name: data, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  selector: {app: elasticsearch}
+  ports: [{port: 9200, targetPort: 9200}]

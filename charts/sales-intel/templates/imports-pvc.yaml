@@ -1,0 +1,13 @@
+{{- if not .Values.importBucket }}
+# Shared by the API and Sidekiq pods on a single kind node (local-path, ReadWriteOnce).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: imports
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+{{- end }}

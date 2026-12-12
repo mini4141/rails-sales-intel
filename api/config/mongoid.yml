@@ -1,0 +1,16 @@
+# One URI per environment. DocumentDB in the cloud uses the same driver; its URI carries
+# tls, the CA bundle, replicaSet=rs0 and retryWrites=false.
+development:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI", "mongodb://localhost:27017/sales_intel") %>
+production:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI", "mongodb://localhost:27017/sales_intel") %>
+      options:
+        server_selection_timeout: 10
+test:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI", "mongodb://localhost:27017/sales_intel").sub(%r{/[^/?]+(\?|$)}, '/sales_intel_test\1') %>

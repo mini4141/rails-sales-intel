@@ -1,0 +1,20 @@
+:root { font-family: system-ui, sans-serif; color: #1c2430; background: #f5f7fa; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 24px; margin: 0; }
+.stats { display: flex; gap: 12px; margin: 0; }
+.stats div { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 8px 14px; min-width: 90px; }
+.stats dt { font-size: 12px; color: #5b6b7d; }
+.stats dd { margin: 0; font-size: 20px; font-weight: 600; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 8px; gap: 16px; }
+form { display: flex; gap: 12px; align-items: center; }
+input[type="search"], input:not([type]) { width: 320px; padding: 8px 10px; border: 1px solid #c5cfda; border-radius: 6px; font-size: 14px; }
+button { padding: 8px 16px; border: 0; border-radius: 6px; background: #2457c5; color: #fff; font-size: 14px; cursor: pointer; }
+.upload { font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.summary, .import { color: #5b6b7d; font-size: 14px; }
+.error { color: #b42318; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f4; }
+th { background: #f0f3f7; font-weight: 600; }
+.score { display: inline-block; min-width: 34px; text-align: center; border-radius: 10px; padding: 2px 6px; font-weight: 600;
+  background: hsl(calc(var(--s) * 1.2) 70% 88%); }

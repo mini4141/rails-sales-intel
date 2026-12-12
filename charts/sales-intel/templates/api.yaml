@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: api}}
+  template:
+    metadata:
+      labels: {app: api, project: rails-sales-intel}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "3000", prometheus.io/path: /metrics}
+    spec:
+      serviceAccountName: sales-intel-app
+      securityContext: {fsGroup: 1000}
+      containers:
+        - name: api
+          image: {{ include "si.image" (list . .Values.images.api) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{containerPort: 3000}]
+          env:
+          - {name: ES_ENSURE_INDEX, value: "1"}
+          {{- include "si.railsEnv" . | nindent 10 }}
+          readinessProbe: {httpGet: {path: /healthz, port: 3000}, periodSeconds: 5, timeoutSeconds: 3}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 512Mi}}
+          {{- if not .Values.importBucket }}
+          volumeMounts: [{name: imports, mountPath: /data/imports}]
+          {{- end }}
+      {{- include "si.importVolume" . | nindent 6 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  selector: {app: api}
+  ports: [{port: 3000, targetPort: 3000}]

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sidekiq
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: sidekiq}}
+  template:
+    metadata:
+      labels: {app: sidekiq, project: rails-sales-intel}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "9394", prometheus.io/path: /metrics}
+    spec:
+      serviceAccountName: sales-intel-app
+      securityContext: {fsGroup: 1000}
+      containers:
+        - name: sidekiq
+          image: {{ include "si.image" (list . .Values.images.api) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: [bundle, exec, sidekiq, -q, "imports,2", -q, "enrichment,1", -c, {{ .Values.sidekiq.concurrency | quote }}]
+          ports: [{containerPort: 9394}]
+          env:
+          {{- include "si.railsEnv" . | nindent 10 }}
+          readinessProbe: {httpGet: {path: /healthz, port: 9394}, periodSeconds: 5}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 512Mi}}
+          {{- if not .Values.importBucket }}
+          volumeMounts: [{name: imports, mountPath: /data/imports}]
+          {{- end }}
+      {{- include "si.importVolume" . | nindent 6 }}

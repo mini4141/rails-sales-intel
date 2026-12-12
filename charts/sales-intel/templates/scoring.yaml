@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scoring
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: scoring}}
+  template:
+    metadata:
+      labels: {app: scoring, project: rails-sales-intel}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics}
+    spec:
+      containers:
+        - name: scoring
+          image: {{ include "si.image" (list . .Values.images.scoring) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8000}, periodSeconds: 5}
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {memory: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: scoring
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  selector: {app: scoring}
+  ports: [{port: 8000, targetPort: 8000}]

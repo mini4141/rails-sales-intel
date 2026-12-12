@@ -1,0 +1,59 @@
+{{- if .Values.mongodb.internal }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: mongodb}}
+  template:
+    metadata:
+      labels: {app: mongodb, project: rails-sales-intel}
+    spec:
+      containers:
+        - name: mongodb
+          image: {{ .Values.mongodb.image }}
+          ports: [{containerPort: 27017}]
+          readinessProbe: {exec: {command: [mongosh, --quiet, --eval, "db.runCommand({ping:1}).ok"]}, periodSeconds: 5, timeoutSeconds: 5}
+          resources: {requests: {cpu: 50m, memory: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  selector: {app: mongodb}
+  ports: [{port: 27017, targetPort: 27017}]
+{{- end }}
+{{- if .Values.redis.internal }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata:
+      labels: {app: redis, project: rails-sales-intel}
+    spec:
+      containers:
+        - name: redis
+          image: {{ .Values.redis.image }}
+          ports: [{containerPort: 6379}]
+          readinessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 5}
+          resources: {requests: {cpu: 20m, memory: 32Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  labels: {{- include "si.labels" . | nindent 4 }}
+spec:
+  selector: {app: redis}
+  ports: [{port: 6379, targetPort: 6379}]
+{{- end }}

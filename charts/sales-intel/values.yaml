@@ -1,0 +1,38 @@
+# Image names are <registry>/<name>:<tag>; an empty registry means images loaded into kind.
+image:
+  registry: ""
+  tag: local
+  pullPolicy: IfNotPresent
+images:
+  api: rsi-api
+  scoring: rsi-scoring
+  web: rsi-web
+
+# kind: MongoDB and Redis run in the cluster. EKS: DocumentDB and ElastiCache (internal: false + uri/url).
+mongodb:
+  internal: true
+  image: mongo:7.0
+  uri: ""
+redis:
+  internal: true
+  image: redis:7.4-alpine
+  url: ""
+
+elasticsearch:
+  image: docker.elastic.co/elasticsearch/elasticsearch:8.19.8
+  heap: 512m
+  memory: 1200Mi
+
+# S3 bucket for import files (EKS, with IRSA). Empty: a shared volume (kind, single node).
+importBucket: ""
+awsRegion: ap-southeast-2
+serviceAccount:
+  roleArn: ""
+
+web:
+  serviceType: ClusterIP
+sidekiq:
+  concurrency: 10
+secretKeyBase: change-me-in-cluster
+rateLimitPerMin: 1200
+cacheTtlSeconds: 10

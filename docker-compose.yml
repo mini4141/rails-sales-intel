@@ -1,0 +1,86 @@
+# Local stack (Phase 1). Every container, volume and network is labelled project=rails-sales-intel.
+name: rails-sales-intel
+
+x-labels: &labels
+  labels: [project=rails-sales-intel]
+
+x-rails: &rails
+  build: {context: ./api, labels: [project=rails-sales-intel]}
+  image: rsi-api:local
+  env_file: .env
+  volumes: [imports:/data/imports]
+  depends_on:
+    mongo: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    elasticsearch: {condition: service_healthy}
+    scoring: {condition: service_healthy}
+  <<: *labels
+
+services:
+  mongo:
+    image: mongo:7.0
+    healthcheck: {test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"], interval: 5s, retries: 20}
+    volumes: [mongo:/data/db]
+    <<: *labels
+  redis:
+    image: redis:7.4-alpine
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20}
+    <<: *labels
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.8
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      node.store.allow_mmap: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    healthcheck: {test: ["CMD-SHELL", "curl -sf localhost:9200/_cluster/health?wait_for_status=yellow"], interval: 5s, retries: 40}
+    volumes: [es:/usr/share/elasticsearch/data]
+    ports: ["19200:9200"]
+    <<: *labels
+  scoring:
+    build: {context: ./scoring, labels: [project=rails-sales-intel]}
+    image: rsi-scoring:local
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"], interval: 5s, retries: 20}
+    <<: *labels
+  api:
+    <<: *rails
+    environment: {ES_ENSURE_INDEX: "1"}
+    ports: ["13300:3000"]
+    healthcheck: {test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://localhost:3000/healthz')).code == '200'"], interval: 5s, retries: 30}
+  sidekiq:
+    <<: *rails
+    command: ["bundle", "exec", "sidekiq", "-q", "imports,2", "-q", "enrichment,1", "-c", "10"]
+    healthcheck: {test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://localhost:9394/healthz')).code == '200'"], interval: 5s, retries: 30}
+  web:
+    build: {context: ./web, labels: [project=rails-sales-intel]}
+    image: rsi-web:local
+    ports: ["18088:8080"]
+    depends_on: {api: {condition: service_healthy}}
+    <<: *labels
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=1d"]
+    volumes: [./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["19099:9090"]
+    <<: *labels
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/sales-intel.json
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["13030:3000"]
+    <<: *labels
+
+volumes:
+  imports: {labels: [project=rails-sales-intel]}
+  mongo: {labels: [project=rails-sales-intel]}
+  es: {labels: [project=rails-sales-intel]}
+
+networks:
+  default: {labels: [project=rails-sales-intel]}
