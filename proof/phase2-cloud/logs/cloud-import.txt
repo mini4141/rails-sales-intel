@@ -1,0 +1,67 @@
+# 2026-12-12T21:02:38Z public endpoint http://ac4cbb141223f4424b34ede0983376e9-2001761886.ap-southeast-2.elb.amazonaws.com
+
+# the API and Sidekiq pods carry no AWS keys: the SDK uses the IRSA web identity token
+service account role: arn:aws:iam::<account-id>:role/rails-sales-intel-app
+AWS_ROLE_ARN
+AWS_WEB_IDENTITY_TOKEN_FILE
+
+# uploaded CSV files in S3 (written by the API, read by Sidekiq)
+2026-12-13 04:02:19      36293 6b1db65ab9b80f20a8b317a1.csv
+
+# 2026-12-12T21:02:18Z POST /imports contacts-500.csv (500 rows) -> import 6b1db65ab9b80f20a8b317a1
+# t(s)  status     rows  enriched  queued_jobs
+    2  enriching   500        17          432
+    5  enriching   500       212          226
+    7  enriching   500       426            5
+   10  done        500       500            0
+# import done in 10 s
+
+# MongoDB driver connected to MongoDB 7.0 on EKS (DocumentDB denied by the account SCP)
+hosts: mongodb:27017
+tls:   retry_writes: true
+contacts: 500, scored: 500
+last import: {"id":"6b1db65ab9b80f20a8b317a1","file":"s3://rails-sales-intel-imports-115dc4/imports/6b1db65ab9b80f20a8b317a1.csv","rows":500,"enriched":500,"status":"done","created_at":"2026-12-12T21:02:18Z"}
+
+# Redis is ElastiCache
+2026-12-12T21:02:56.013Z pid=262 tid=75i INFO: Sidekiq 7.3.9 connecting to Redis with options {:size=>10, :pool_name=>"internal", :url=>"redis://rails-sales-intel.vlybpc.0001.apse2.cache.amazonaws.com:6379/0"}
+redis_version:7.1.0
+redis_mode:standalone
+os:Amazon ElastiCache
+
+# search on the public endpoint
+{
+    "total": 13,
+    "took_ms": 5,
+    "results": [
+        {
+            "name": "Uma Ito",
+            "email": "uma.ito1@northwind.example",
+            "company": "Northwind Analytics",
+            "title": "VP Engineering",
+            "score": 89,
+            "company_size": "1001-5000",
+            "enriched_at": "2026-12-12T21:02:18Z",
+            "id": "6b1db65a917ed1a6674ada89"
+        },
+        {
+            "name": "Cy Brandt",
+            "email": "cy.brandt151@northwind.example",
+            "company": "Northwind Analytics",
+            "title": "Head of Revenue Operations",
+            "score": 89,
+            "company_size": "1001-5000",
+            "enriched_at": "2026-12-12T21:02:20Z",
+            "id": "6b1db65a917ed1a6674adb1f"
+        },
+        {
+            "name": "Omar Ruiz",
+            "email": "omar.ruiz201@northwind.example",
+            "company": "Northwind Analytics",
+            "title": "VP Engineering",
+            "score": 89,
+            "company_size": "1001-5000",
+            "enriched_at": "2026-12-12T21:02:21Z",
+            "id": "6b1db65a917ed1a6674adb51"
+        }
+    ]
+}

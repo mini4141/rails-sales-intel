@@ -4,10 +4,9 @@ output "ecr_registry" { value = split("/", aws_ecr_repository.images["api"].repo
 output "ecr_prefix" { value = "${split("/", aws_ecr_repository.images["api"].repository_url)[0]}/${var.project}" }
 output "import_bucket" { value = aws_s3_bucket.imports.bucket }
 output "app_role_arn" { value = aws_iam_role.app.arn }
-output "docdb_endpoint" { value = aws_docdb_cluster.main.endpoint }
-output "docdb_username" { value = aws_docdb_cluster.main.master_username }
+output "docdb_endpoint" { value = var.enable_documentdb ? aws_docdb_cluster.main[0].endpoint : "" }
 output "docdb_password" {
-  value     = random_password.docdb.result
+  value     = var.enable_documentdb ? random_password.docdb[0].result : ""
   sensitive = true
 }
 output "redis_endpoint" { value = aws_elasticache_cluster.redis.cache_nodes[0].address }

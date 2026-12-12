@@ -1,0 +1,134 @@
+# 2026-12-12T21:04:49Z resources created by Terraform (infra/), region ap-southeast-2
+data.aws_availability_zones.available
+aws_ecr_repository.images["api"]
+aws_ecr_repository.images["scoring"]
+aws_ecr_repository.images["web"]
+aws_eks_addon.after_nodes["coredns"]
+aws_eks_addon.after_nodes["kube-proxy"]
+aws_eks_addon.vpc_cni
+aws_eks_cluster.main
+aws_eks_node_group.main
+aws_elasticache_cluster.redis
+aws_elasticache_subnet_group.main
+aws_iam_openid_connect_provider.eks
+aws_iam_role.app
+aws_iam_role.cluster
+aws_iam_role.node
+aws_iam_role_policy.app_imports
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_internet_gateway.main
+aws_launch_template.node
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.imports
+aws_s3_bucket_lifecycle_configuration.imports
+aws_s3_bucket_public_access_block.imports
+aws_security_group.data
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+random_id.bucket
+
+# EKS cluster and node group
+--------------------------------------------
+|              DescribeCluster             |
++--------------------+---------+-----------+
+|        name        | status  |  version  |
++--------------------+---------+-----------+
+|  rails-sales-intel |  ACTIVE |  1.35     |
++--------------------+---------+-----------+
+----------------------
+|  DescribeNodegroup |
++--------+-----------+
+|  size  |  status   |
++--------+-----------+
+|  1     |  ACTIVE   |
++--------+-----------+
+||   instanceTypes  ||
+|+------------------+|
+||  m7i-flex.large  ||
+|+------------------+|
+
+# DocumentDB (MongoDB compatible): the account's organization SCP denies rds:CreateDBCluster, so
+# infra/databases.tf has enable_documentdb=false and MongoDB 7.0 runs as a pod on EKS (same driver, same code).
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES      SELECTOR
+mongodb   1/1     1            1           5m27s   mongodb      mongo:7.0   app=mongodb
+
+# ElastiCache Redis
+-------------------------------------------------------------------------
+|                         DescribeCacheClusters                         |
++----------+------------------------------------------------------------+
+|  endpoint|  rails-sales-intel.vlybpc.0001.apse2.cache.amazonaws.com   |
+|  engine  |  redis                                                     |
+|  nodeType|  cache.t4g.micro                                           |
+|  status  |  available                                                 |
+|  version |  7.1.0                                                     |
++----------+------------------------------------------------------------+
+
+# data security group: VPC CIDR only
+6379	10.60.0.0/16
+27017	10.60.0.0/16
+
+# ECR images
+rails-sales-intel/api	None	1556
+rails-sales-intel/api	None	93806052
+rails-sales-intel/api	None	93806052
+rails-sales-intel/api	None	93806052
+rails-sales-intel/api	None	1555
+rails-sales-intel/api	None	1556
+rails-sales-intel/api	7186af1	93806052
+rails-sales-intel/scoring	None	54442511
+rails-sales-intel/scoring	None	1579
+rails-sales-intel/scoring	None	54442511
+rails-sales-intel/scoring	None	54442511
+rails-sales-intel/scoring	None	1578
+rails-sales-intel/scoring	None	1578
+rails-sales-intel/scoring	7186af1	54442511
+rails-sales-intel/web	None	21021025
+rails-sales-intel/web	None	21021025
+rails-sales-intel/web	None	1700
+rails-sales-intel/web	None	21021025
+rails-sales-intel/web	None	1700
+rails-sales-intel/web	None	1700
+rails-sales-intel/web	7186af1	21021025
+
+# S3 import bucket and IRSA role
+2026-12-13 04:02:19      36293 6b1db65ab9b80f20a8b317a1.csv
+{
+    "StringEquals": {
+        "oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93:aud": "sts.amazonaws.com",
+        "oidc.eks.ap-southeast-2.amazonaws.com/id/D80B3DD5C8E376D614160DB12B35DD93:sub": "system:serviceaccount:default:sales-intel-app"
+    }
+}
+
+# public load balancer (classic, created by the web Service)
+ac4cbb141223f4424b34ede0983376e9	ac4cbb141223f4424b34ede0983376e9-2001761886.ap-southeast-2.elb.amazonaws.com	internet-facing
+
+# no NAT gateway
+NAT gateways: 0
+
+# Kubernetes
+NAME                                             STATUS   ROLES    AGE   VERSION                INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME
+ip-10-60-9-141.ap-southeast-2.compute.internal   Ready    <none>   24m   v1.35.11-eks-ea69a9e   10.60.9.141   16.176.185.241   Amazon Linux 2023.12.20261209   6.12.120-145.218.amzn2023.x86_64   containerd://2.3.7+unknown
+NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE     IP            NODE                                             NOMINATED NODE   READINESS GATES
+default       api-9c6f99c97-9gp59                  1/1     Running   0          5m54s   10.60.2.164   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+default       elasticsearch-0                      1/1     Running   0          5m54s   10.60.2.168   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+default       mongodb-7dcb4f5845-ptq58             1/1     Running   0          5m54s   10.60.2.166   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+default       scoring-59f8ffb7bd-qwws5             1/1     Running   0          5m54s   10.60.2.165   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+default       sidekiq-7d6c458f4d-hcxss             1/1     Running   0          5m54s   10.60.2.167   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+default       web-74f4f7f89b-ztnh6                 1/1     Running   0          5m54s   10.60.9.208   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    grafana-6d56cd699c-rdbwn             1/1     Running   0          6m31s   10.60.2.161   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    prometheus-server-57957d9794-vchvm   2/2     Running   0          7m18s   10.60.2.160   ip-10-60-9-141.ap-southeast-2.compute.internal   <none>           <none>
+NAME   TYPE           CLUSTER-IP     EXTERNAL-IP                                                                    PORT(S)        AGE
+web    LoadBalancer   172.20.58.62   ac4cbb141223f4424b34ede0983376e9-2001761886.ap-southeast-2.elb.amazonaws.com   80:30880/TCP   5m58s
+
+# images come from ECR
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel/api:7186af1
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel/scoring:7186af1
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/rails-sales-intel/web:7186af1
+docker.elastic.co/elasticsearch/elasticsearch:8.19.8
+mongo:7.0

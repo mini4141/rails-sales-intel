@@ -40,14 +40,17 @@ done
 log "Prometheus and Grafana"
 bash scripts/observability.sh
 
-log "app chart (DocumentDB, ElastiCache, S3 through IRSA, public LoadBalancer)"
+log "app chart (DocumentDB or MongoDB on EKS, ElastiCache, S3 through IRSA, public LoadBalancer)"
 umask 077
 cat > .local/eks-values.yaml <<VALUES
 image: {registry: "$ECR_PREFIX", tag: "$TAG", pullPolicy: IfNotPresent}
 images: {api: api, scoring: scoring, web: web}
+$(if [ -n "$DOCDB_ENDPOINT" ]; then cat <<MONGO
 mongodb:
   internal: false
   uri: "mongodb://salesintel:$DOCDB_PASSWORD@$DOCDB_ENDPOINT:27017/sales_intel?tls=true&tlsCAFile=/app/certs/global-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false"
+MONGO
+else echo "mongodb: {internal: true}   # DocumentDB not available in this account (SCP), MongoDB 7.0 pod on EKS"; fi)
 redis: {internal: false, url: "redis://$REDIS_ENDPOINT:6379/0"}
 importBucket: "$IMPORT_BUCKET"
 serviceAccount: {roleArn: "$APP_ROLE_ARN"}

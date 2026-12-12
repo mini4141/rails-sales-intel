@@ -26,22 +26,25 @@ resource "aws_security_group" "data" {
 }
 
 resource "random_password" "docdb" {
+  count   = var.enable_documentdb ? 1 : 0
   length  = 24
   special = false
 }
 
 resource "aws_docdb_subnet_group" "main" {
+  count      = var.enable_documentdb ? 1 : 0
   name       = var.project
   subnet_ids = aws_subnet.public[*].id
 }
 
 resource "aws_docdb_cluster" "main" {
+  count                   = var.enable_documentdb ? 1 : 0
   cluster_identifier      = var.project
   engine                  = "docdb"
   engine_version          = "5.0.0"
   master_username         = "salesintel"
-  master_password         = random_password.docdb.result
-  db_subnet_group_name    = aws_docdb_subnet_group.main.name
+  master_password         = random_password.docdb[0].result
+  db_subnet_group_name    = aws_docdb_subnet_group.main[0].name
   vpc_security_group_ids  = [aws_security_group.data.id]
   backup_retention_period = 1
   skip_final_snapshot     = true
@@ -50,8 +53,9 @@ resource "aws_docdb_cluster" "main" {
 }
 
 resource "aws_docdb_cluster_instance" "main" {
+  count              = var.enable_documentdb ? 1 : 0
   identifier         = "${var.project}-1"
-  cluster_identifier = aws_docdb_cluster.main.id
+  cluster_identifier = aws_docdb_cluster.main[0].id
   instance_class     = var.docdb_instance_class
   apply_immediately  = true
 }

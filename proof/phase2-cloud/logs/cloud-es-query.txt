@@ -1,0 +1,43 @@
+# 2026-12-12T21:02:37Z POST contacts/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "company": "Northwind Analytics"
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "score": {
+              "gte": 60
+            }
+          }
+        }
+      ]
+    }
+  },
+  "size": 3,
+  "sort": [
+    {
+      "score": "desc"
+    }
+  ],
+  "aggs": {
+    "sizes": {
+      "terms": {
+        "field": "company_size"
+      }
+    }
+  }
+}
+
+# response: 13 hits in 171 ms
+Uma Ito        VP Engineering               Northwind Analytics  score  89
+Cy Brandt      Head of Revenue Operations   Northwind Analytics  score  89
+Omar Ruiz      VP Engineering               Northwind Analytics  score  89
+company_size buckets: {"1001-5000"=>13}
+documents in the index: 500

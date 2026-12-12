@@ -9,7 +9,8 @@ mkdir -p "$P/logs" "$P/screenshots" "$P/tests"
 H=http://host.docker.internal
 if [ "$PHASE" = phase2-cloud ]; then
   source scripts/cloud-lib.sh
-  BASE="$CLOUD_URL"; PAGE="$CLOUD_URL"; PREFIX="cloud-"; DB="Amazon DocumentDB"
+  BASE="$CLOUD_URL"; PAGE="$CLOUD_URL"; PREFIX="cloud-"
+  DB="$([ -n "${DOCDB_ENDPOINT:-}" ] && echo "Amazon DocumentDB" || echo "MongoDB 7.0 on EKS (DocumentDB denied by the account SCP)")"
   rails_runner() { kubectl exec deploy/api -c api -- bin/rails runner "$1"; }
   kubectl -n monitoring port-forward --address 0.0.0.0 svc/grafana 13031:80 >/dev/null 2>&1 & PF1=$!
   kubectl -n monitoring port-forward --address 0.0.0.0 svc/prometheus-server 19098:80 >/dev/null 2>&1 & PF2=$!
@@ -66,7 +67,7 @@ for l in sys.stdin:
 } 2>&1 | redact | tee "$P/logs/${PREFIX}api-search.txt"
 
 if [ "$PHASE" = phase2-cloud ]; then
-  echo "== 4b. the cloud import in one file: CSV in S3 through IRSA, contacts in DocumentDB, searchable"
+  echo "== 4b. the cloud import in one file: CSV in S3 through IRSA, contacts in MongoDB, searchable"
   {
     echo "# $(date -u +%FT%TZ) public endpoint $CLOUD_URL"
     echo; echo "# the API and Sidekiq pods carry no AWS keys: the SDK uses the IRSA web identity token"
@@ -75,7 +76,7 @@ if [ "$PHASE" = phase2-cloud ]; then
     echo; echo "# uploaded CSV files in S3 (written by the API, read by Sidekiq)"
     aws s3 ls "s3://$IMPORT_BUCKET/imports/"
     echo; cat "$P/logs/${PREFIX}queue-drain.txt"
-    echo; echo "# MongoDB driver connected to Amazon DocumentDB"
+    echo; echo "# MongoDB driver connected to $DB"
     rails_runner 'c = Mongoid.default_client; puts "hosts: #{c.cluster.servers.map(&:address).map(&:to_s).uniq.join(", ")}"; puts "tls: #{c.options[:ssl] || c.options[:tls]}  retry_writes: #{c.options[:retry_writes]}"; puts "contacts: #{Contact.count}, scored: #{Contact.where(:score.ne => nil).count}"; i = Import.order_by(created_at: :desc).first; puts "last import: #{i.as_json.to_json}"'
     echo; echo "# Redis is ElastiCache"
     rails_runner 'puts Sidekiq.redis { |r| r.call("INFO", "server") }.lines.grep(/redis_version|redis_mode|os:/).join'

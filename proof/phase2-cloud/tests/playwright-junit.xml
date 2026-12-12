@@ -1,0 +1,11 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="3.8984629999999996">
+<testsuite name="search.spec.ts" timestamp="2026-12-12T21:03:42.327Z" hostname="" tests="1" failures="0" skipped="0" time="2.857" errors="0">
+<testcase name="search page lists enriched contacts for a company query" classname="search.spec.ts" time="2.857">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/search-search-page-lists-e-6b40d-ontacts-for-a-company-query/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

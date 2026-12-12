@@ -10,9 +10,11 @@ mkdir -p "$P"
   echo; echo "# EKS cluster and node group"
   aws eks describe-cluster --name "$CLUSTER_NAME" --query 'cluster.{name:name,version:version,status:status}' --output table
   aws eks describe-nodegroup --cluster-name "$CLUSTER_NAME" --nodegroup-name default --query 'nodegroup.{status:status,instanceTypes:instanceTypes,size:scalingConfig.desiredSize}' --output table
-  echo; echo "# DocumentDB (MongoDB compatible), private"
-  aws docdb describe-db-clusters --db-cluster-identifier "$PROJECT" --query 'DBClusters[0].{engine:Engine,version:EngineVersion,status:Status,endpoint:Endpoint,deletionProtection:DeletionProtection,backupDays:BackupRetentionPeriod}' --output table
-  aws docdb describe-db-instances --query "DBInstances[?starts_with(DBInstanceIdentifier,'$PROJECT')].[DBInstanceIdentifier,DBInstanceClass,DBInstanceStatus,PubliclyAccessible]" --output text
+  echo; echo "# DocumentDB (MongoDB compatible): the account's organization SCP denies rds:CreateDBCluster, so"
+  echo "# infra/databases.tf has enable_documentdb=false and MongoDB 7.0 runs as a pod on EKS (same driver, same code)."
+  [ -n "${DOCDB_ENDPOINT:-}" ] && aws docdb describe-db-clusters --db-cluster-identifier "$PROJECT" --query 'DBClusters[0].{engine:Engine,version:EngineVersion,status:Status,endpoint:Endpoint,deletionProtection:DeletionProtection,backupDays:BackupRetentionPeriod}' --output table
+  [ -n "${DOCDB_ENDPOINT:-}" ] && aws docdb describe-db-instances --query "DBInstances[?starts_with(DBInstanceIdentifier,'$PROJECT')].[DBInstanceIdentifier,DBInstanceClass,DBInstanceStatus,PubliclyAccessible]" --output text
+  kubectl get deploy mongodb -o wide 2>/dev/null || true
   echo; echo "# ElastiCache Redis"
   aws elasticache describe-cache-clusters --cache-cluster-id "$PROJECT" --show-cache-node-info --query 'CacheClusters[0].{engine:Engine,version:EngineVersion,nodeType:CacheNodeType,status:CacheClusterStatus,endpoint:CacheNodes[0].Endpoint.Address}' --output table
   echo; echo "# data security group: VPC CIDR only"
