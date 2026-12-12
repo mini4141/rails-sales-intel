@@ -1,0 +1,123 @@
+# 2026-12-12T20:13:41Z kind cluster 'rsi', chart charts/sales-intel
+Creating cluster "rsi" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 15s 💚
+Set kubectl context to "kind-rsi"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-rsi --kubeconfig C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-3/repos/7-rails-sales-intel/.local/kubeconfig-kind
+
+Thanks for using kind! 😊
+ Image rsi-api:local Building 
+ Image rsi-scoring:local Building 
+ Image rsi-web:local Building 
+ Image rsi-scoring:local Built 
+ Image rsi-web:local Built 
+ Image rsi-api:local Built 
+Image: "rsi-api:local" with ID "sha256:f9906235c421586159101c0ea7e91c6ccfac0a4b9bd8e75d5485e2630d1d7893" not yet present on node "rsi-control-plane", loading...
+Image: "rsi-scoring:local" with ID "sha256:1c73e616f510a5664c4f68801ac72d7294a29d2448b22025a2bcb6b47c988037" not yet present on node "rsi-control-plane", loading...
+Image: "rsi-web:local" with ID "sha256:9f9553bf2e85f66650506045b1c33ea04b46d679be0f3c7ce04cd9cf3d6a9e8b" not yet present on node "rsi-control-plane", loading...
+Release "sales-intel" does not exist. Installing it now.
+NAME: sales-intel
+LAST DEPLOYED: Sun Dec 13 03:15:04 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+NAME       	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART            	APP VERSION
+sales-intel	default  	1       	2026-12-13 03:15:04.3488918 +0700 +07	deployed	sales-intel-0.1.0	1.0.0      
+
+NAME                           READY   STATUS    RESTARTS   AGE     IP            NODE                NOMINATED NODE   READINESS GATES
+pod/api-75b777db57-sqj5r       1/1     Running   0          3m37s   10.244.0.11   rsi-control-plane   <none>           <none>
+pod/elasticsearch-0            1/1     Running   0          3m37s   10.244.0.9    rsi-control-plane   <none>           <none>
+pod/mongodb-7577dd6db-qms5v    1/1     Running   0          3m37s   10.244.0.8    rsi-control-plane   <none>           <none>
+pod/redis-55cd5856-mwll2       1/1     Running   0          3m37s   10.244.0.6    rsi-control-plane   <none>           <none>
+pod/scoring-5dd58b94c7-crtf8   1/1     Running   0          3m37s   10.244.0.5    rsi-control-plane   <none>           <none>
+pod/sidekiq-796595957b-6nwxb   1/1     Running   0          3m37s   10.244.0.12   rsi-control-plane   <none>           <none>
+pod/web-85468fbb55-rpvkk       1/1     Running   0          3m37s   10.244.0.7    rsi-control-plane   <none>           <none>
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)     AGE     SELECTOR
+service/api             ClusterIP   10.96.205.227   <none>        3000/TCP    3m37s   app=api
+service/elasticsearch   ClusterIP   10.96.229.167   <none>        9200/TCP    3m37s   app=elasticsearch
+service/kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP     4m35s   <none>
+service/mongodb         ClusterIP   10.96.72.205    <none>        27017/TCP   3m37s   app=mongodb
+service/redis           ClusterIP   10.96.52.202    <none>        6379/TCP    3m37s   app=redis
+service/scoring         ClusterIP   10.96.160.196   <none>        8000/TCP    3m37s   app=scoring
+service/web             ClusterIP   10.96.10.11     <none>        80/TCP      3m37s   app=web
+
+NAME                            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/imports   Bound    pvc-45e8eac8-8732-4f02-b855-91cf45ff663d   1Gi        RWO            standard       <unset>                 3m37s   Filesystem
+
+# health through the web service
+{"status":"ok","mongo":"ok","redis":"ok","elasticsearch":"ok"}
+
+# 2026-12-12T20:18:44Z POST /imports contacts-500.csv (500 rows) -> import 6b1dac239e8529e1d11ffcc5
+# t(s)  status     rows  enriched  queued_jobs
+    1  enriching   500         0          490
+    3  enriching   500        28          462
+    5  enriching   500        29          461
+    7  enriching   500        84          402
+    9  enriching   500       182          301
+   10  enriching   500       275          209
+   13  enriching   500       373          114
+   14  enriching   500       455           30
+   16  done        500       500            0
+# import done in 17 s
+
+# GET /api/contacts?q=Northwind&min_score=60&size=3
+{
+    "total": 13,
+    "took_ms": 220,
+    "results": [
+        {
+            "name": "Uma Ito",
+            "email": "uma.ito1@northwind.example",
+            "company": "Northwind Analytics",
+            "title": "VP Engineering",
+            "score": 89,
+            "company_size": "1001-5000",
+            "enriched_at": "2026-12-12T20:18:44Z",
+            "id": "6b1dac24037c612cf581d779"
+        },
+        {
+            "name": "Omar Ruiz",
+            "email": "omar.ruiz201@northwind.example",
+            "company": "Northwind Analytics",
+            "title": "VP Engineering",
+            "score": 89,
+            "company_size": "1001-5000",
+            "enriched_at": "2026-12-12T20:18:52Z",
+            "id": "6b1dac24037c612cf581d841"
+        },
+        {
+            "name": "Cy Brandt",
+            "email": "cy.brandt151@northwind.example",
+            "company": "Northwind Analytics",
+            "title": "Head of Revenue Operations",
+            "score": 89,
+            "company_size": "1001-5000",
+            "enriched_at": "2026-12-12T20:18:51Z",
+            "id": "6b1dac24037c612cf581d80f"
+        }
+    ]
+}
+
+# sidekiq log (JSON), last lines
+{"ts":"2026-12-12T20:18:58.764Z","pid":1,"tid":"chh","lvl":"INFO","msg":"done","ctx":{"class":"EnrichContactJob","jid":"fcf5018f4218876b5ece75dd","elapsed":0.164}}
+{"ts":"2026-12-12T20:18:58.766Z","pid":1,"tid":"cd1","lvl":"INFO","msg":"done","ctx":{"class":"EnrichContactJob","jid":"bf8143964c2286f01ea59bf3","elapsed":0.134}}
+{"ts":"2026-12-12T20:18:58.773Z","pid":1,"tid":"cf9","lvl":"INFO","msg":"done","ctx":{"class":"EnrichContactJob","jid":"eb1f4b4799a5430ed809a374","elapsed":0.127}}

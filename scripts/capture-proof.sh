@@ -92,8 +92,8 @@ echo "== 6. Prometheus job metrics and screenshots"
 sleep 10
 {
   echo "# $(date -u +%FT%TZ) Prometheus queries"
-  for q in 'sum by (job, status) (sidekiq_jobs_total)' 'max(sidekiq_processed_total)' 'max(contacts_enriched)' \
-           'histogram_quantile(0.95, sum by (le, job) (rate(sidekiq_job_duration_seconds_bucket[5m])))' 'sum(scoring_requests_total)'; do
+  for q in 'sum by (worker, status) (sidekiq_jobs_total)' 'max(sidekiq_processed_total)' 'max(contacts_enriched)' \
+           'histogram_quantile(0.95, sum by (le, worker) (rate(sidekiq_job_duration_seconds_bucket[5m])))' 'sum(scoring_requests_total)'; do
     echo; echo "> $q"
     curl -s --get "$PROM/api/v1/query" --data-urlencode "query=$q" | python -c "import json,sys
 for r in json.load(sys.stdin)['data']['result']: print(' ', r['metric'] or '', r['value'][1])"

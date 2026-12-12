@@ -1,0 +1,24 @@
+# 2026-12-12T20:22:53Z MongoDB 7.0, database sales_intel
+contacts: 500
+contacts with a score: 500
+imports: [{"id":"6b1dad116a416f77d1052f5b","file":"file:///data/imports/imports/6b1dad116a416f77d1052f5b.csv","rows":500,"enriched":500,"status":"done","created_at":"2026-12-12T20:22:42Z"}]
+
+# contacts per company (aggregation, top 5)
+Tidewater Freight         20 contacts, average score 76.7
+Silverbirch Software      20 contacts, average score 76.3
+Lumen Fintech             20 contacts, average score 72.6
+Quillstone Media          20 contacts, average score 71.6
+Bluepeak Logistics        20 contacts, average score 69.6
+
+# one enriched document
+{
+  "name": "Uma Ito",
+  "email": "uma.ito1@northwind.example",
+  "company": "Northwind Analytics",
+  "title": "VP Engineering",
+  "created_at": "2026-12-12 20:22:42 UTC",
+  "updated_at": "2026-12-12 20:22:42 UTC",
+  "company_size": "1001-5000",
+  "enriched_at": "2026-12-12 20:22:42 UTC",
+  "score": 89
+}

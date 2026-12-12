@@ -1,0 +1,25 @@
+ Container rails-sales-intel-api-run-da590289f834 Creating 
+ Container rails-sales-intel-api-run-da590289f834 Created 
+
+EnrichContactJob
+  scores the contact, indexes it and counts it on its import
+
+Contacts API
+  searches by company name and filters by score
+  serves a repeated search from the Redis cache
+  returns one contact by id
+{"event":"throttled","ip":"10.9.9.9","path":"/contacts"}
+  rate limits a client with Rack::Attack
+
+Health and metrics
+2026-12-12T20:02:49.661Z pid=1 tid=a01 INFO: Sidekiq 7.3.9 connecting to Redis with options {:size=>10, :pool_name=>"internal", :url=>"redis://redis:6379/1"}
+  reports every dependency as ok
+  exports Prometheus metrics
+
+Imports API
+2026-12-12T20:02:50.163Z pid=1 tid=a01 INFO: {"event":"import_parsed","import_id":"6b1da86a66bffdfb995d58cc","rows":3}
+  stores the CSV, enqueues one job per row, enriches and indexes every contact
+
+Finished in 2.65 seconds (files took 2.99 seconds to load)
+8 examples, 0 failures
+

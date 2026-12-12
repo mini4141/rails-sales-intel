@@ -1,19 +1,3 @@
-Unable to find image 'grafana/k6:1.4.2' locally
-1.4.2: Pulling from grafana/k6
-4f4fb700ef54: Pulling fs layer
-3b6618d5cb36: Pulling fs layer
-2d35ebdb57d9: Pulling fs layer
-c78f8a405e81: Pulling fs layer
-2d35ebdb57d9: Already exists
-4f4fb700ef54: Already exists
-c78f8a405e81: Download complete
-c78f8a405e81: Pull complete
-6c442d4733f0: Download complete
-3b6618d5cb36: Download complete
-4f4fb700ef54: Pull complete
-3b6618d5cb36: Pull complete
-Digest: sha256:3656673de3f30424e8ebcfa46acd9558d83b6a43612d0f668ffeac953950c6c7
-Status: Downloaded newer image for grafana/k6:1.4.2
 
 
   █ THRESHOLDS 
@@ -22,7 +6,7 @@ Status: Downloaded newer image for grafana/k6:1.4.2
     ✓ 'rate>0.99' rate=100.00%
 
     http_req_duration
-    ✓ 'p(95)<800' p(95)=26.77ms
+    ✓ 'p(95)<800' p(95)=26.87ms
 
     http_req_failed
     ✓ 'rate<0.01' rate=0.00%
@@ -30,7 +14,7 @@ Status: Downloaded newer image for grafana/k6:1.4.2
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 602     20.055229/s
+    checks_total.......: 602     20.061111/s
     checks_succeeded...: 100.00% 602 out of 602
     checks_failed......: 0.00%   0 out of 602
 
@@ -41,15 +25,15 @@ Status: Downloaded newer image for grafana/k6:1.4.2
     cache_hits.....................: 93.02% 280 out of 301
 
     HTTP
-    http_req_duration..............: avg=13.21ms min=5.64ms med=8.38ms max=65.68ms p(90)=24.48ms p(95)=26.77ms
-      { expected_response:true }...: avg=13.21ms min=5.64ms med=8.38ms max=65.68ms p(90)=24.48ms p(95)=26.77ms
+    http_req_duration..............: avg=14.4ms min=5.62ms med=10.24ms max=65.56ms p(90)=24.52ms p(95)=26.87ms
+      { expected_response:true }...: avg=14.4ms min=5.62ms med=10.24ms max=65.56ms p(90)=24.52ms p(95)=26.87ms
     http_req_failed................: 0.00%  0 out of 301
-    http_reqs......................: 301    10.027615/s
+    http_reqs......................: 301    10.030555/s
 
     EXECUTION
-    iteration_duration.............: avg=13.79ms min=5.93ms med=8.74ms max=71.07ms p(90)=25.39ms p(95)=27.74ms
-    iterations.....................: 301    10.027615/s
-    vus............................: 0      min=0          max=0 
+    iteration_duration.............: avg=15.1ms min=5.86ms med=10.88ms max=75.64ms p(90)=25.83ms p(95)=28.24ms
+    iterations.....................: 301    10.030555/s
+    vus............................: 0      min=0          max=1 
     vus_max........................: 10     min=10         max=10
 
     NETWORK

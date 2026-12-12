@@ -1,0 +1,8 @@
+# 2026-12-12T20:22:42Z POST /imports contacts-500.csv (500 rows) -> import 6b1dad116a416f77d1052f5b
+# t(s)  status     rows  enriched  queued_jobs
+    1  enriching   500        12          475
+    3  enriching   500       142          341
+    5  enriching   500       286          197
+    6  enriching   500       406           79
+    8  done        500       500            0
+# import done in 8 s

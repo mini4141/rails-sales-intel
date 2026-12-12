@@ -22,12 +22,12 @@ module Metrics
   end
 
   def self.jobs
-    metric(:sidekiq_jobs_total) { REGISTRY.counter(:sidekiq_jobs_total, docstring: "Sidekiq jobs run", labels: %i[job status]) }
+    metric(:sidekiq_jobs_total) { REGISTRY.counter(:sidekiq_jobs_total, docstring: "Sidekiq jobs run", labels: %i[worker status]) }
   end
 
   def self.job_duration
     metric(:sidekiq_job_duration_seconds) do
-      REGISTRY.histogram(:sidekiq_job_duration_seconds, docstring: "Sidekiq job duration", labels: %i[job],
+      REGISTRY.histogram(:sidekiq_job_duration_seconds, docstring: "Sidekiq job duration", labels: %i[worker],
                                                         buckets: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10])
     end
   end

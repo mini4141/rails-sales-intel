@@ -1,0 +1,58 @@
+# GET /api/contacts?q=northwind&min_score=60&size=2  (request 1)
+HTTP/1.1 200 OK
+x-cache: miss
+{
+ "total": 13,
+ "took_ms": 7,
+ "results": [
+  {
+   "name": "Uma Ito",
+   "email": "uma.ito1@northwind.example",
+   "company": "Northwind Analytics",
+   "title": "VP Engineering",
+   "score": 89,
+   "company_size": "1001-5000",
+   "enriched_at": "2026-12-12T20:22:42Z",
+   "id": "6b1dad1201ea4da0bb1366d6"
+  },
+  {
+   "name": "Cy Brandt",
+   "email": "cy.brandt151@northwind.example",
+   "company": "Northwind Analytics",
+   "title": "Head of Revenue Operations",
+   "score": 89,
+   "company_size": "1001-5000",
+   "enriched_at": "2026-12-12T20:22:44Z",
+   "id": "6b1dad1201ea4da0bb13676c"
+  }
+ ]
+}
+# GET /api/contacts?q=northwind&min_score=60&size=2  (request 2)
+HTTP/1.1 200 OK
+x-cache: hit
+{
+ "total": 13,
+ "took_ms": 7,
+ "results": [
+  {
+   "name": "Uma Ito",
+   "email": "uma.ito1@northwind.example",
+   "company": "Northwind Analytics",
+   "title": "VP Engineering",
+   "score": 89,
+   "company_size": "1001-5000",
+   "enriched_at": "2026-12-12T20:22:42Z",
+   "id": "6b1dad1201ea4da0bb1366d6"
+  },
+  {
+   "name": "Cy Brandt",
+   "email": "cy.brandt151@northwind.example",
+   "company": "Northwind Analytics",
+   "title": "Head of Revenue Operations",
+   "score": 89,
+   "company_size": "1001-5000",
+   "enriched_at": "2026-12-12T20:22:44Z",
+   "id": "6b1dad1201ea4da0bb13676c"
+  }
+ ]
+}

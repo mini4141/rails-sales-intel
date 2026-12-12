@@ -234,8 +234,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (job) (rate(sidekiq_jobs_total[30s]))",
-          "legendFormat": "{{job}}"
+          "expr": "sum by (worker) (rate(sidekiq_jobs_total[30s]))",
+          "legendFormat": "{{worker}}"
         }
       ]
     },
@@ -275,8 +275,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "histogram_quantile(0.95, sum by (le, job) (rate(sidekiq_job_duration_seconds_bucket[1m])))",
-          "legendFormat": "{{job}}"
+          "expr": "histogram_quantile(0.95, sum by (le, worker) (rate(sidekiq_job_duration_seconds_bucket[1m])))",
+          "legendFormat": "{{worker}}"
         }
       ]
     },

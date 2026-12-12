@@ -11,8 +11,9 @@ trap '[ -n "${PF:-}" ] && kill "$PF" 2>/dev/null; kind delete cluster --name "$C
   echo "# $(date -u +%FT%TZ) kind cluster '$CLUSTER', chart charts/sales-intel"
   kind create cluster --name "$CLUSTER" --kubeconfig "$KUBECONFIG" --wait 180s
   docker compose build -q api scoring web
-  kind load docker-image --name "$CLUSTER" rsi-api:local rsi-scoring:local rsi-web:local \
-    docker.elastic.co/elasticsearch/elasticsearch:8.19.8 mongo:7.0 redis:7.4-alpine >/dev/null
+  # Only our single-platform images: kind imports --all-platforms, which fails for multi-arch images
+  # from Docker Desktop's store. The node pulls the official images itself (removed with the cluster).
+  kind load docker-image --name "$CLUSTER" rsi-api:local rsi-scoring:local rsi-web:local >/dev/null
   helm upgrade --install sales-intel charts/sales-intel --wait --timeout 10m
   echo; helm list
   echo; kubectl get pods,svc,pvc -o wide

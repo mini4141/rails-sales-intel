@@ -1,0 +1,19 @@
+# 2026-12-12T20:24:01Z Prometheus queries
+
+> sum by (worker, status) (sidekiq_jobs_total)
+  {'status': 'ok', 'worker': 'ImportJob'} 1
+  {'status': 'ok', 'worker': 'EnrichContactJob'} 500
+
+> max(sidekiq_processed_total)
+   501
+
+> max(contacts_enriched)
+   500
+
+> histogram_quantile(0.95, sum by (le, worker) (rate(sidekiq_job_duration_seconds_bucket[5m])))
+   0.16374999999999995
+  {'worker': 'ImportJob'} NaN
+  {'worker': 'EnrichContactJob'} 0.17298780487804866
+
+> sum(scoring_requests_total)
+   500
